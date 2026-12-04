@@ -23,9 +23,14 @@ object Store {
         return n
     }
 
-    /** بعد از زدن «درس خوندم» چند ثانیه کاراکتر جشن می‌گیره */
-    fun celebrate(c: Context, ms: Long) = p(c).edit().putLong("celebrateUntil", System.currentTimeMillis() + ms).apply()
-    fun celebrating(c: Context) = System.currentTimeMillis() < p(c).getLong("celebrateUntil", 0L)
+    fun lastStudy(c: Context): LocalDate? = days(c).maxOfOrNull { LocalDate.parse(it) }
+
+    /** چند روز از آخرین درس گذشته (۰ اگه امروز خوندی؛ ۳ اگه هیچ‌وقت ثبت نشده) */
+    fun gap(c: Context): Int {
+        if (isDone(c)) return 0
+        val l = lastStudy(c) ?: return 3
+        return java.time.temporal.ChronoUnit.DAYS.between(l, LocalDate.now()).toInt()
+    }
 
     fun message(c: Context): String = Messages.pick(c)
 

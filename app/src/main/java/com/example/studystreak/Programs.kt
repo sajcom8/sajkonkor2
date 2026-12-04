@@ -30,6 +30,9 @@ object Programs {
         else -> "📌"
     }
 
+    fun msToMidnight(): Long =
+        java.time.Duration.between(java.time.LocalDateTime.now(), LocalDate.now().plusDays(1).atStartOfDay()).toMillis()
+
     fun daysLeft(e: Exam): Long = ChronoUnit.DAYS.between(LocalDate.now(), e.date)
 
     fun when_(d: Long) = when {

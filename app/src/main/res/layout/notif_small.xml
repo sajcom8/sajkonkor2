@@ -3,6 +3,8 @@
     android:id="@+id/n_root" android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="horizontal" android:gravity="center_vertical" android:padding="10dp"
     android:layoutDirection="rtl">
+    <ImageView android:id="@+id/n_mascot" android:layout_width="46dp" android:layout_height="46dp"
+        android:scaleType="fitCenter" android:layout_marginEnd="10dp" android:visibility="gone" />
     <TextView android:id="@+id/n_emoji" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textSize="28sp" android:paddingEnd="10dp" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
@@ -11,5 +13,7 @@
             android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
         <TextView android:id="@+id/n_text" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textColor="#F2F4FF" android:textSize="13sp" android:maxLines="2" />
+        <Chronometer android:id="@+id/n_timer" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#FFF59D" android:textSize="14sp" android:textStyle="bold" android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

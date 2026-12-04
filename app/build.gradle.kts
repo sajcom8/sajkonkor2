@@ -5,6 +5,8 @@ plugins {
 
 // شماره‌ی نسخه روی گیت‌هاب با هر بیلد خودکار بالا می‌ره تا نسخه‌ی جدید روی قبلی نصب (آپدیت) بشه
 val buildNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+// شماره‌ی نسخه بر اساس زمان: هر بیلد جدید همیشه از قبلی بزرگ‌تره و روی نصب قبلی آپدیت می‌شه
+val stamp = (System.currentTimeMillis() / 60000L).toInt()
 
 android {
     namespace = "com.example.studystreak"
@@ -13,7 +15,7 @@ android {
         applicationId = "com.konkooryar.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = buildNo
+        versionCode = stamp
         versionName = "2.$buildNo"
     }
     signingConfigs {

@@ -9,6 +9,8 @@ import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Build
+import android.os.SystemClock
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
@@ -41,7 +43,8 @@ object Notifier {
     /** @return true اگه نوتیف ارسال شد */
     fun send(
         c: Context, id: Int, channel: String, bgRes: Int, accent: Int, emoji: String,
-        title: String, text: String, tap: PendingIntent, actions: List<NotificationCompat.Action> = emptyList()
+        title: String, text: String, tap: PendingIntent, actions: List<NotificationCompat.Action> = emptyList(),
+        mood: Mood.Kind? = null, timerMs: Long? = null
     ): Boolean {
         if (!canNotify(c)) return false
         ensureChannels(c)
@@ -51,6 +54,17 @@ object Notifier {
             setTextViewText(R.id.n_title, title)
             setTextViewText(R.id.n_text, if (full) text else first)
             setInt(R.id.n_root, "setBackgroundResource", bgRes)
+            if (mood != null) {
+                setImageViewResource(R.id.n_mascot, Mood.frames(mood)[0])
+                setViewVisibility(R.id.n_mascot, View.VISIBLE); setViewVisibility(R.id.n_emoji, View.GONE)
+            } else {
+                setViewVisibility(R.id.n_mascot, View.GONE); setViewVisibility(R.id.n_emoji, View.VISIBLE)
+            }
+            if (timerMs != null) {
+                setChronometer(R.id.n_timer, SystemClock.elapsedRealtime() + timerMs, "⏳ %s تا پایان امروز", true)
+                setChronometerCountDown(R.id.n_timer, true)
+                setViewVisibility(R.id.n_timer, View.VISIBLE)
+            } else setViewVisibility(R.id.n_timer, View.GONE)
         }
         val b = NotificationCompat.Builder(c, channel)
             .setSmallIcon(R.drawable.ic_stat_flame).setColor(accent)

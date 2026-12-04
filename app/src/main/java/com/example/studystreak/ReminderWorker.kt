@@ -28,14 +28,17 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
     }
 
     private fun studyReminder(hour: Int, inten: Int) {
-        val (bg, emoji) = when {
-            inten == 2 -> R.drawable.notif_bg_red to "🔥"
-            hour < 12 -> R.drawable.notif_bg_blue to "☀️"
-            hour < 17 -> R.drawable.notif_bg_blue to "📚"
-            hour < 20 -> R.drawable.notif_bg_orange to "🌇"
-            else -> R.drawable.notif_bg_purple to "🌙"
+        val mood = Mood.current(c, hour)
+        val bg = when (mood) {
+            Mood.Kind.ANGRY, Mood.Kind.FURIOUS -> R.drawable.notif_bg_red
+            Mood.Kind.WORRIED, Mood.Kind.SAD -> R.drawable.notif_bg_orange
+            Mood.Kind.CALM -> R.drawable.notif_bg_blue
+            else -> R.drawable.notif_bg_purple
         }
-        Notifier.send(c, 1, Notifier.CH_STUDY, bg, 0xFFFF7A00.toInt(), emoji, Messages.title(), Store.message(c), open(11))
+        // مثل دولینگو: از ۱۶ به بعد، تایمر معکوس تا پایان امروز (نجات زنجیره)
+        val timer = if (hour >= 16) Programs.msToMidnight() else null
+        Notifier.send(c, 1, Notifier.CH_STUDY, bg, 0xFFFF7A00.toInt(), "🔥", Messages.title(), Store.message(c), open(11),
+            emptyList(), mood, timer)
     }
 
     private fun examReminder(inten: Int) {
@@ -52,7 +55,7 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
         var body = "${Programs.NAMES[e.program]} ${e.label} — ${e.title}\n" + Programs.summary(e)
         if (e.program == 2 && d == 2L) body += "\n📥 جزوه‌ی «معجزه شب آزمون» تو پنل ماز قرار گرفته."
         val bg = when (e.program) { 0 -> R.drawable.notif_bg_purple; 1 -> R.drawable.notif_bg_orange; else -> R.drawable.notif_bg_green }
-        if (Notifier.send(c, 2, Notifier.CH_EXAM, bg, Programs.COLORS[e.program], "📝", title, body, open(12))) Store.setLastExamKey(c, key)
+        if (Notifier.send(c, 2, Notifier.CH_EXAM, bg, Programs.COLORS[e.program], "📝", title, body, open(12), emptyList(), Mood.forExam(d))) Store.setLastExamKey(c, key)
     }
 
     /** چند ساعت بعد از آزمون می‌پرسه شرکت کردی یا نه و نمره‌ات چند شد */
@@ -85,7 +88,7 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
             val late = stage != "0"
             val title = if (stage == "score") "📊 درصد زودبیست چند شد؟" else if (late) "❓ نتیجه‌ی آزمون چی شد؟" else "📊 آزمون تموم شد!"
             if (Notifier.send(c, 3, Notifier.CH_RESULT, R.drawable.notif_bg_pink, 0xFFEC407A.toInt(), "🎯",
-                    title, Messages.ask(e, late), yes, actions)) Store.markAsked(c, tag)
+                    title, Messages.ask(e, late), yes, actions, Mood.guard(c, Mood.Kind.CALM))) Store.markAsked(c, tag)
             return
         }
     }

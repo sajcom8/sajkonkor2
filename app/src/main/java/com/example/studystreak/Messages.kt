@@ -307,6 +307,15 @@ object Messages {
         "افتخار می‌کنم بهت 🏅 فقط بی‌وقفه ادامه بده"
     )
 
+    private val GAP = listOf(
+        "{g} روزه کتاب رو باز نکردی 😢 من همین‌جام، برگرد",
+        "چرا ناپدید شدی؟ 🥺 {g} روز گذشته. فقط ۱۰ دقیقه برگرد",
+        "جدی؟ {g} روز؟! 😠 همین الان یه جلسه‌ی کوتاه",
+        "زنجیره پرید ولی تو نپریدی 💪 امروز دوباره زنده‌ش کن",
+        "{g} روز گذشته، ولی هنوز دیر نیست ⏳ بدو سر کتاب",
+        "دلم برات تنگ شده 🥹 بیا یه درس بخونیم"
+    )
+
     private val TITLES = listOf(
         "زنجیره‌ی درس 🔥", "کنکور منتظره ⏳", "وقت درسه 📚", "هی قهرمان! 🏆",
         "آینده‌ات صدا می‌زنه 🎓", "یه قدم تا هدف 🎯", "نذار زنجیره بپره 🔗"
@@ -358,6 +367,8 @@ object Messages {
             if (snap.trend < 0) pool = pool + RESULT_DOWN
         }
         if (pend != null) pool = pool + PENDING + PENDING
+        val gapDays = Store.gap(c)
+        if (!done && gapDays >= 2) pool = pool + GAP + GAP
         if (!done && e != 0L) {
             when (Perf.intensity(c)) {
                 2 -> pool = pool + STRICT + STRICT
@@ -376,7 +387,7 @@ object Messages {
         return usable[rnd(0, hour).nextInt(usable.size)]
             .replace("{n}", n.toString()).replace("{k}", k.toString())
             .replace("{x}", x).replace("{e}", e.toString())
-            .replace("{q}", q).replace("{p}", p).replace("{z}", z)
+            .replace("{q}", q).replace("{p}", p).replace("{z}", z).replace("{g}", gapDays.toString())
     }
 
     /** پیام فوری بعد از ثبت نتیجه */
