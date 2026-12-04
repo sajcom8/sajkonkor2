@@ -30,19 +30,12 @@ object Mood {
         Perf.Level.GREAT -> Kind.CELEBRATE
     }
 
-    /** برای کارت آزمون بعدی: همیشه آرام و دلگرم‌کننده، نه استرس‌زا */
+    /** برای کارت آزمون بعدی: خودِ آزمون نباید استرس بده، پس همیشه آرام/دلگرم‌کننده‌ست (حالت درس جداست) */
     fun forExam(d: Long) = when {
         d == 0L -> Kind.HAPPY
         d == 1L -> Kind.CALM
         d <= 3L -> Kind.HAPPY
         else -> Kind.CALM
-    }
-
-    /** روز آزمون و روز قبلش هیچ حالت عصبانی/نگران/غمگینی نشون داده نمی‌شه */
-    fun guard(c: Context, k: Kind): Kind {
-        val d = Programs.next(c)?.second ?: return k
-        if (d > 1L || !isNegative(k)) return k
-        return if (d == 0L) Kind.HAPPY else Kind.CALM
     }
 
     fun current(c: Context, hour: Int = LocalTime.now().hour): Kind {
@@ -58,6 +51,6 @@ object Mood {
                 else -> Kind.FURIOUS
             }
         }
-        return guard(c, k)
+        return k
     }
 }

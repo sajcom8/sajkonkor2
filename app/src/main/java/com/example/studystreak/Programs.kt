@@ -42,19 +42,46 @@ object Programs {
 
     fun fmt(f: Float): String = if (f == f.toInt().toFloat()) f.toInt().toString() else String.format(java.util.Locale.US, "%.1f", f)
 
-    fun past(p: Int): List<Exam> = ExamData.ALL.filter { it.program == p && daysLeft(it) < 0 }.sortedByDescending { it.date }
+    /** پایان بازه‌ی آزمون: اصلی و شروع از آذر تا ۱۳، تشریحی تا ۲۰ */
+    fun endHour(e: Exam) = if (e.program == 2) 20 else 13
 
-    fun upcoming(p: Int): List<Exam> = ExamData.ALL.filter { it.program == p && daysLeft(it) >= 0 }.sortedBy { it.date }
+    /** آزمون تموم شده: روزش گذشته، یا امروزه و ساعتش تموم شده، یا نتیجه‌ش (شرکت/غیبت) ثبت شده */
+    fun isOver(c: Context, e: Exam, hour: Int = java.time.LocalTime.now().hour): Boolean {
+        val d = daysLeft(e)
+        return d < 0 || (d == 0L && (Store.result(c, e.key) != null || hour >= endHour(e)))
+    }
 
-    /** نزدیک‌ترین آزمون بین برنامه‌هایی که یادآوری‌شون روشنه */
-    fun next(c: Context): Pair<Exam, Long>? =
-        ExamData.ALL.filter { Store.programOn(c, it.program) && daysLeft(it) >= 0 }
-            .minByOrNull { it.date }?.let { it to daysLeft(it) }
+    fun upcoming(c: Context, p: Int): List<Exam> =
+        ExamData.ALL.filter { it.program == p && !isOver(c, it) }.sortedBy { it.date }
+
+    fun past(c: Context, p: Int): List<Exam> =
+        ExamData.ALL.filter { it.program == p && isOver(c, it) }.sortedByDescending { it.date }
+
+    /** آزمون‌های پیش‌رو بین برنامه‌هایی که یادآوری‌شون روشنه؛ نزدیک‌ترین اول */
+    fun nextList(c: Context): List<Exam> =
+        ExamData.ALL.filter { Store.programOn(c, it.program) && !isOver(c, it) }.sortedWith(compareBy({ it.date }, { it.program }))
+
+    fun next(c: Context): Pair<Exam, Long>? = nextList(c).firstOrNull()?.let { it to daysLeft(it) }
+
+    /** آزمونی که امروز (بعد از ساعتش) یا دیروز صبح تموم شده؛ برای نکته‌های بعد از آزمون */
+    fun justEnded(c: Context): Exam? {
+        val hour = java.time.LocalTime.now().hour
+        return ExamData.ALL.filter { Store.programOn(c, it.program) }.filter {
+            val d = daysLeft(it)
+            (d == 0L && isOver(c, it)) || (d == -1L && hour < 12)
+        }.maxByOrNull { it.date }
+    }
 
     fun widgetLine(c: Context): String {
         val (e, d) = next(c) ?: return ""
         return if (d == 0L) "🏁 امروز آزمونه: ${NAMES[e.program]} ${e.label}"
-        else "📝 ${NAMES[e.program]} ${e.label} · ${when_(d)}"
+        else "📝 آزمون بعدی: ${NAMES[e.program]} ${e.label} · ${when_(d)}"
+    }
+
+    /** آزمونِ بعد از نزدیک‌ترین آزمون */
+    fun widgetLine2(c: Context): String {
+        val e = nextList(c).getOrNull(1) ?: return ""
+        return "بعدش: ${NAMES[e.program]} ${e.label} · ${when_(daysLeft(e))}"
     }
 
     fun summary(e: Exam, max: Int = 5): String =

@@ -32,7 +32,7 @@ object Perf {
         Level.GREAT -> 0xFF00E676.toInt()
     }
 
-    fun askHour(e: Exam) = if (e.program == 2) 21 else 16
+    fun askHour(e: Exam) = if (e.program == 2) 21 else 14
 
     /** آزمون‌های برگزارشده که نتیجه‌شون ثبت شده؛ قدیمی ← جدید */
     fun recorded(c: Context): List<Pair<Exam, ExamResult>> =

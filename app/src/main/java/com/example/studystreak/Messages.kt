@@ -316,6 +316,31 @@ object Messages {
         "دلم برات تنگ شده 🥹 بیا یه درس بخونیم"
     )
 
+    private val TIPS = listOf(
+        "آزمون تموم شد ✅ حالا ۲۰ دقیقه سؤال‌های غلط رو دسته‌بندی کن: ندونستم / دقت نکردم / وقت نشد 🔍",
+        "برای {x} از همین امشب برنامه بچین 🗓️ {e} روز وقت داری",
+        "نکته‌ی آزمون بعدی: اول سؤال‌های راحت رو بزن، سخت‌ها رو آخر بذار ⏱️",
+        "تحلیل آزمون امروز = نصف درصد آزمون بعدی 📈 همین امشب انجامش بده",
+        "هر سؤال غلط رو یه بار بنویس که چرا غلط شد ✍️ این بهترین جزوه‌ته",
+        "مبحثی که امروز توش ضعیف بودی رو علامت بزن و تا {x} دو بار مرورش کن 🔁",
+        "امشب استراحت کن 😴 فردا با تحلیل سؤال‌ها شروع کن؛ کار امروز تموم شد",
+        "آزمون برای شناخت ضعفه، نه فقط درصد 🩺 با {x} جبران می‌کنی",
+        "چند تا از مباحث {x} رو همین الان نگاه کن 👀 شروع زودتر یعنی استرس کمتر",
+        "زمان‌بندی امروز چطور بود؟ ⏰ برای آزمون بعدی زمان هر درس رو از قبل مشخص کن"
+    )
+
+    private val TIPS_ATTENDED = listOf(
+        "آفرین که شرکت کردی 👏 حالا کارنامه رو تحلیل کن، نه فقط درصد رو",
+        "سؤال‌های غلط و نزده رو جدا کن 🧩 نیمی از پیشرفت از همین‌جاست",
+        "درصد امروز گذشت 🌱 تمرکز کن روی {x} و ضعف‌هایی که امروز دیدی"
+    )
+
+    private val TIPS_ABSENT = listOf(
+        "امروز شرکت نکردی؛ مشکلی نیست 🙂 ولی سؤال‌های آزمون رو با تایمر حل کن تا از دور خارج نشی",
+        "آزمون رو از دست دادی؟ سؤالاتش رو بگیر و همون ساعتش خودت بزن ✍️",
+        "برای {x} حتماً شرکت کن 📌 تو آزمون بودن، ریتم و تمرکز می‌سازه"
+    )
+
     private val TITLES = listOf(
         "زنجیره‌ی درس 🔥", "کنکور منتظره ⏳", "وقت درسه 📚", "هی قهرمان! 🏆",
         "آینده‌ات صدا می‌زنه 🎓", "یه قدم تا هدف 🎯", "نذار زنجیره بپره 🔗"
@@ -367,6 +392,12 @@ object Messages {
             if (snap.trend < 0) pool = pool + RESULT_DOWN
         }
         if (pend != null) pool = pool + PENDING + PENDING
+        val just = Programs.justEnded(c)
+        if (just != null) {
+            val r = Store.result(c, just.key)
+            val tp = when { r == null -> TIPS; r.attended -> TIPS + TIPS_ATTENDED; else -> TIPS + TIPS_ABSENT }
+            pool = pool + tp + tp + tp
+        }
         val gapDays = Store.gap(c)
         if (!done && gapDays >= 2) pool = pool + GAP + GAP
         if (!done && e != 0L) {
@@ -381,7 +412,7 @@ object Messages {
         val z = pend?.let { name(it) } ?: ""
         val k = ChronoUnit.DAYS.between(LocalDate.now(), KONKOOR_DATE)
         val usable = pool.filter {
-            (k > 0 || !it.contains("{k}")) && (ex != null || !it.contains("{x}")) &&
+            (k > 0 || !it.contains("{k}")) && (ex != null || !(it.contains("{x}") || it.contains("{e}"))) &&
                 (p.isNotEmpty() || !it.contains("{p}")) && (pend != null || !it.contains("{z}"))
         }
         return usable[rnd(0, hour).nextInt(usable.size)]
@@ -403,6 +434,18 @@ object Messages {
         val usable = pool.filter { p.isNotEmpty() || !it.contains("{p}") }
         return usable[Random(System.nanoTime()).nextInt(usable.size)]
             .replace("{q}", name(e)).replace("{p}", p)
+    }
+
+    /** ۳ نکته برای آزمون‌های بعدی (بعد از تموم شدن آزمون) */
+    fun tips(c: Context, e: Exam): String {
+        val r = Store.result(c, e.key)
+        val base = when { r == null -> TIPS; r.attended -> TIPS + TIPS_ATTENDED; else -> TIPS + TIPS_ABSENT }
+        val ex = Programs.next(c)
+        val x = ex?.first?.let { name(it) } ?: ""
+        val days = (ex?.second ?: 0L).toString()
+        return base.filter { ex != null || !(it.contains("{x}") || it.contains("{e}")) }
+            .shuffled(Random(System.nanoTime())).take(3)
+            .joinToString("\n") { "• " + it.replace("{x}", x).replace("{e}", days) }
     }
 
     /** متن نوتیف «شرکت کردی؟» */

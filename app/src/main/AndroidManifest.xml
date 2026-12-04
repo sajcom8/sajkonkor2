@@ -13,7 +13,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <receiver android:name=".StudyWidget" android:exported="true" android:label="کنکوریار">
+        <receiver android:name=".StudyWidgetCompact" android:exported="true" android:label="کنکوریار · فشرده">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_compact" />
+        </receiver>
+        <receiver android:name=".StudyWidget" android:exported="true" android:label="کنکوریار · کامل">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

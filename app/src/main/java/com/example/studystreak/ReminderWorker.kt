@@ -16,6 +16,7 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
         val inten = Perf.intensity(c)
         resultAsk(hour, inten)
         if (hour in 8..23) examReminder(inten)
+        if (hour >= 17) postExamTips()
         val hours = when (inten) { 0 -> setOf(9, 12, 15, 18, 21); 2 -> (7..23).toSet(); else -> (9..23).toSet() }
         if (!Store.isDone(c) && hour in hours) studyReminder(hour, inten)
         return Result.success()
@@ -58,6 +59,16 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
         if (Notifier.send(c, 2, Notifier.CH_EXAM, bg, Programs.COLORS[e.program], "📝", title, body, open(12), emptyList(), Mood.forExam(d))) Store.setLastExamKey(c, key)
     }
 
+    /** عصرِ روز آزمون (بعد از تموم شدنش) چند نکته برای آزمون‌های بعدی می‌فرسته */
+    private fun postExamTips() {
+        val e = Programs.justEnded(c) ?: return
+        if (Programs.daysLeft(e) != 0L) return
+        val tag = "tips-${e.key}"
+        if (Store.asked(c, tag)) return
+        if (Notifier.send(c, 4, Notifier.CH_STUDY, R.drawable.notif_bg_green, 0xFF00B894.toInt(), "💡",
+                "💡 نکته‌هایی برای آزمون‌های بعدی", Messages.tips(c, e), open(14), emptyList(), Mood.Kind.HAPPY)) Store.markAsked(c, tag)
+    }
+
     /** چند ساعت بعد از آزمون می‌پرسه شرکت کردی یا نه و نمره‌ات چند شد */
     private fun resultAsk(hour: Int, inten: Int) {
         val maxRepeat = when (inten) { 0 -> 1L; 2 -> 3L; else -> 2L }
@@ -88,7 +99,7 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
             val late = stage != "0"
             val title = if (stage == "score") "📊 درصد زودبیست چند شد؟" else if (late) "❓ نتیجه‌ی آزمون چی شد؟" else "📊 آزمون تموم شد!"
             if (Notifier.send(c, 3, Notifier.CH_RESULT, R.drawable.notif_bg_pink, 0xFFEC407A.toInt(), "🎯",
-                    title, Messages.ask(e, late), yes, actions, Mood.guard(c, Mood.Kind.CALM))) Store.markAsked(c, tag)
+                    title, Messages.ask(e, late), yes, actions, Mood.Kind.CALM)) Store.markAsked(c, tag)
             return
         }
     }

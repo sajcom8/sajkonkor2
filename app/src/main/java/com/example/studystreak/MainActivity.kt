@@ -162,7 +162,8 @@ class MainActivity : Activity() {
         root.addView(titleRow)
 
         // کارت زنجیره + شخصیت انیمیشنی + تایمر
-        val h = box(grad(0xFF1B4FD8.toInt(), 0xFF0A1F8F.toInt()), 18)
+        val (tc1, tc2) = DayTheme.colors(java.time.LocalTime.now().hour)
+        val h = box(grad(tc1, tc2), 18)
         val hrow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         hrow.addView(mascot(Mood.current(this), 92, true))
         val hcol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -246,13 +247,13 @@ class MainActivity : Activity() {
         root.addView(tv(Programs.INFO[tab], 12f, 0xFF9AA5D6.toInt()).apply { setPadding(dp(4), 0, dp(4), dp(12)) })
 
         // لیست آزمون‌ها
-        val list = Programs.upcoming(tab)
+        val list = Programs.upcoming(this, tab)
         if (list.isEmpty()) root.addView(tv("آزمونی باقی نمونده 🎉", 15f).apply { setPadding(0, dp(16), 0, 0) })
         list.forEachIndexed { idx, e ->
             if (idx == 0 && autoOpened.add(tab)) open.add(e.key)
             root.addView(examCard(e, e.key))
         }
-        val past = Programs.past(tab)
+        val past = Programs.past(this, tab)
         if (past.isNotEmpty()) {
             root.addView(tv("📚 آزمون‌های برگزارشده (ثبت و ویرایش نتیجه)", 14f, 0xFFDDE3FF.toInt(), true).apply { setPadding(dp(4), dp(12), 0, dp(8)) })
             past.forEach { root.addView(examCard(it, it.key)) }
@@ -272,7 +273,7 @@ class MainActivity : Activity() {
         val b = box(bg(CARD), 16)
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val lastLevel = Perf.last(this)?.level
-        head.addView(mascot(Mood.guard(this, if (lastLevel == null) Mood.Kind.CALM else Mood.forLevel(lastLevel)), 40, false))
+        head.addView(mascot(if (lastLevel == null) Mood.Kind.CALM else Mood.forLevel(lastLevel), 40, false))
         head.addView(tv("📊 کارنامه‌ی من", 15f, Color.WHITE, true), LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(8) })
         b.addView(head)
         if (rec.isEmpty()) {
@@ -311,7 +312,7 @@ class MainActivity : Activity() {
         val cur = Store.result(this, e.key)
         var choice = when { cur != null && !cur.attended -> 2; cur != null || presetYes -> 1; else -> 0 }
         val dlg = cardDialog { card, d ->
-            card.addView(centered(mascot(Mood.guard(this, Mood.Kind.CALM), 72, true)))
+            card.addView(centered(mascot(Mood.Kind.CALM, 72, true)))
             card.addView(tv("نتیجه‌ی ${Programs.NAMES[e.program]} ${e.label}", 17f, Color.WHITE, true).apply { textAlignment = View.TEXT_ALIGNMENT_CENTER; setPadding(0, dp(6), 0, dp(12)) })
             val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             val yes = TextView(this).apply { text = "✅ شرکت کردم"; textSize = 15f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; setPadding(dp(8), dp(12), dp(8), dp(12)) }
@@ -365,7 +366,7 @@ class MainActivity : Activity() {
 
     /** بعد از ثبت نتیجه: شخصیت متناسب با نتیجه + پیام انگیزشی */
     private fun showReaction(e: Exam, r: ExamResult) {
-        val mood = Mood.guard(this, Mood.forLevel(Perf.levelOf(r)))
+        val mood = Mood.forLevel(Perf.levelOf(r))
         cardDialog { card, d ->
             card.addView(centered(mascot(mood, 120, true)))
             card.addView(tv("نتیجه ثبت شد ✅", 17f, Color.WHITE, true).apply { textAlignment = View.TEXT_ALIGNMENT_CENTER; setPadding(0, dp(6), 0, dp(6)) })
@@ -411,7 +412,7 @@ class MainActivity : Activity() {
             val srow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(10), 0, 0) }
             val lvl = r?.let { Perf.levelOf(it) }
             val chipCol = if (lvl == null) 0xFFFFB300.toInt() else Perf.levelColor(lvl)
-            srow.addView(mascot(Mood.guard(this, if (lvl == null) Mood.Kind.CALM else Mood.forLevel(lvl)), 32, false))
+            srow.addView(mascot(if (lvl == null) Mood.Kind.CALM else Mood.forLevel(lvl), 32, false))
             srow.addView(tv(statusText(r), 13f, Color.WHITE, true).apply {
                 background = bg(chipCol and 0x00FFFFFF or 0x55000000, 12); setPadding(dp(10), dp(6), dp(10), dp(6))
             }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(8) })
