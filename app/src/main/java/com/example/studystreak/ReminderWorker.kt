@@ -17,6 +17,7 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
         resultAsk(hour, inten)
         if (hour in 8..23) examReminder(inten)
         if (hour >= 17) postExamTips()
+        if (hour in 10..22) memoNotify(hour, inten)
         val hours = when (inten) { 0 -> setOf(9, 12, 15, 18, 21); 2 -> (7..23).toSet(); else -> (9..23).toSet() }
         if (!Store.isDone(c) && hour in hours) studyReminder(hour, inten)
         return Result.success()
@@ -57,6 +58,17 @@ class ReminderWorker(private val c: Context, p: WorkerParameters) : Worker(c, p)
         if (e.program == 2 && d == 2L) body += "\n📥 جزوه‌ی «معجزه شب آزمون» تو پنل ماز قرار گرفته."
         val bg = when (e.program) { 0 -> R.drawable.notif_bg_purple; 1 -> R.drawable.notif_bg_orange; else -> R.drawable.notif_bg_green }
         if (Notifier.send(c, 2, Notifier.CH_EXAM, bg, Programs.COLORS[e.program], "📝", title, body, open(12), emptyList(), Mood.forExam(d))) Store.setLastExamKey(c, key)
+    }
+
+    /** گاهی یه نکته‌ی حفظی (فعل، اتحاد مثلثاتی، فرمول فیزیک) تو نوتیف */
+    private fun memoNotify(hour: Int, inten: Int) {
+        val hours = when (inten) { 0 -> setOf(12, 18); 2 -> setOf(10, 13, 16, 19, 21); else -> setOf(11, 15, 19) }
+        if (hour !in hours) return
+        val tag = "memo-${java.time.LocalDate.now()}-$hour"
+        if (Store.asked(c, tag)) return
+        val m = Memo.current(c) ?: return
+        val bg = when (m.subject) { "english" -> R.drawable.notif_bg_green; "math" -> R.drawable.notif_bg_purple; else -> R.drawable.notif_bg_blue }
+        if (Notifier.send(c, 5, Notifier.CH_MEMO, bg, 0xFF00B894.toInt(), "🧠", "🧠 ${m.tag}", Memo.lines(m), open(15))) Store.markAsked(c, tag)
     }
 
     /** عصرِ روز آزمون (بعد از تموم شدنش) چند نکته برای آزمون‌های بعدی می‌فرسته */

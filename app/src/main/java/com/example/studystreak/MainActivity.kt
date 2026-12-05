@@ -220,6 +220,8 @@ class MainActivity : Activity() {
             root.addView(hero)
         }
 
+        memoCard()
+
         // تب‌ها
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -258,6 +260,53 @@ class MainActivity : Activity() {
             root.addView(tv("📚 آزمون‌های برگزارشده (ثبت و ویرایش نتیجه)", 14f, 0xFFDDE3FF.toInt(), true).apply { setPadding(dp(4), dp(12), 0, dp(8)) })
             past.forEach { root.addView(examCard(it, it.key)) }
         }
+    }
+
+    /** کارت «حفظی»: فعل بی‌قاعده، اتحاد مثلثاتی و فرمول فیزیک، با قبلی/بعدی و تنظیم بازه و درس‌ها */
+    private fun memoCard() {
+        val m = Memo.current(this)
+        val b = box(grad(0xFF2A1B6B.toInt(), 0xFF4527A0.toInt()), 16)
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        head.addView(tv("🧠 حفظی", 16f, Color.WHITE, true), LinearLayout.LayoutParams(0, -2, 1f))
+        val hrs = Store.memoHours(this)
+        head.addView(pill(if (hrs == 24) "تغییر روزانه" else "تغییر هر ${Programs.fa(hrs)} ساعت", 0x33FFFFFF) {
+            val i = Memo.INTERVALS.indexOf(hrs)
+            Store.setMemoHours(this, Memo.INTERVALS[(i + 1) % Memo.INTERVALS.size]); render(); StudyWidget.refresh(this)
+        }.apply { textSize = 12f; setPadding(dp(12), dp(6), dp(12), dp(6)) })
+        b.addView(head)
+        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(10), 0, dp(6)) }
+        Memo.SUBJECTS.forEach { (id, label) ->
+            val on = Store.memoSubject(this, id)
+            chips.addView(TextView(this).apply {
+                text = label; textSize = 12f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
+                setTextColor(if (on) Color.WHITE else 0xFFB0B8D9.toInt())
+                background = bg(if (on) 0xFF7C4DFF.toInt() else 0x22FFFFFF, 12); setPadding(dp(6), dp(8), dp(6), dp(8))
+                layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(3); marginEnd = dp(3) }
+                setOnClickListener {
+                    val enabledCount = Memo.SUBJECTS.count { Store.memoSubject(this@MainActivity, it.first) }
+                    if (on && enabledCount <= 1) return@setOnClickListener
+                    Store.setMemoSubject(this@MainActivity, id, !on); render(); StudyWidget.refresh(this@MainActivity)
+                }
+            })
+        }
+        b.addView(chips)
+        if (m != null) {
+            b.addView(tv("${m.tag} · ${m.where}", 12f, 0xFFFFE082.toInt(), true))
+            if (m.head.isNotEmpty()) b.addView(tv(m.head, 16f, Color.WHITE, true).apply { setPadding(0, dp(4), 0, 0) })
+            b.addView(tv(Memo.ltr(m.main), if (m.main.length > 40) 17f else if (m.main.length > 24) 21f else 26f, Color.WHITE, true).apply {
+                typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+                textDirection = View.TEXT_DIRECTION_LTR; textAlignment = View.TEXT_ALIGNMENT_CENTER
+                setPadding(0, dp(10), 0, dp(10))
+            })
+            b.addView(tv(m.note, 12f, 0xFFE0E4FF.toInt()).apply { setLineSpacing(0f, 1.15f) })
+            val nav = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) } }
+            nav.addView(pill("◀ قبلی", 0x33FFFFFF) { Store.memoBump(this, -1); render(); StudyWidget.refresh(this) },
+                LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(6) })
+            nav.addView(pill("بعدی ▶", 0xFF7C4DFF.toInt()) { Store.memoBump(this, 1); render(); StudyWidget.refresh(this) },
+                LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(6) })
+            b.addView(nav)
+        } else b.addView(tv("حداقل یه درس رو روشن کن", 13f, 0xFFE0E4FF.toInt()))
+        root.addView(b)
     }
 
     private fun statusText(r: ExamResult?) = when {

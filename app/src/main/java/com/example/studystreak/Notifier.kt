@@ -20,6 +20,7 @@ object Notifier {
     const val CH_STUDY = "study2"
     const val CH_EXAM = "exam2"
     const val CH_RESULT = "result2"
+    const val CH_MEMO = "memo2"
 
     private fun sound(c: Context, res: Int) = Uri.parse("android.resource://${c.packageName}/$res")
 
@@ -30,13 +31,14 @@ object Notifier {
         val nm = c.getSystemService(NotificationManager::class.java)
         val attr = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-        fun ch(id: String, name: String, snd: Int, color: Int, vib: LongArray) =
-            NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH).apply {
+        fun ch(id: String, name: String, snd: Int, color: Int, vib: LongArray, imp: Int = NotificationManager.IMPORTANCE_HIGH) =
+            NotificationChannel(id, name, imp).apply {
                 setSound(sound(c, snd), attr); enableVibration(true); vibrationPattern = vib
                 enableLights(true); lightColor = color
             }
         nm.createNotificationChannel(ch(CH_STUDY, "یادآوری درس 📚", R.raw.snd_study, 0xFF1B4FD8.toInt(), longArrayOf(0, 180, 90, 180)))
         nm.createNotificationChannel(ch(CH_EXAM, "یادآوری آزمون 📝", R.raw.snd_exam, 0xFF7C4DFF.toInt(), longArrayOf(0, 250, 100, 250, 100, 400)))
+        nm.createNotificationChannel(ch(CH_MEMO, "نکته‌ی حفظی 🧠", R.raw.snd_study, 0xFF00B894.toInt(), longArrayOf(0, 120, 80, 120), NotificationManager.IMPORTANCE_DEFAULT))
         nm.createNotificationChannel(ch(CH_RESULT, "نتیجه‌ی آزمون 📊", R.raw.snd_result, 0xFFEC407A.toInt(), longArrayOf(0, 120, 80, 120, 80, 120)))
     }
 

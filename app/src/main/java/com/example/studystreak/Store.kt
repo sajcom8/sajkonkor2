@@ -55,4 +55,11 @@ object Store {
         val s = (p(c).getStringSet("asked", emptySet()) ?: emptySet()).toMutableSet(); s.add(tag)
         p(c).edit().putStringSet("asked", s).apply()
     }
+
+    fun memoOffset(c: Context) = p(c).getInt("memoOff", 0)
+    fun memoBump(c: Context, d: Int) = p(c).edit().putInt("memoOff", memoOffset(c) + d).apply()
+    fun memoHours(c: Context) = p(c).getInt("memoHours", 2)
+    fun setMemoHours(c: Context, h: Int) = p(c).edit().putInt("memoHours", h).apply()
+    fun memoSubject(c: Context, id: String) = p(c).getBoolean("memo_$id", true)
+    fun setMemoSubject(c: Context, id: String, on: Boolean) = p(c).edit().putBoolean("memo_$id", on).apply()
 }

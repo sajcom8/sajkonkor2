@@ -1,0 +1,75 @@
+{
+  "subjects": [
+    {
+      "id": "english",
+      "title": "زبان انگلیسی: افعال بی‌قاعده",
+      "groups": [
+        {
+          "title": "هر سه شکل یکسان",
+          "items": [
+            {"v1": "cost", "v2": "cost", "v3": "cost", "fa": "ارزیدن، قیمت داشتن"},
+            {"v1": "hit", "v2": "hit", "v3": "hit", "fa": "زدن"},
+            {"v1": "fit", "v2": "fit", "v3": "fit", "fa": "متناسب بودن، اندازه بودن"},
+            {"v1": "broadcast", "v2": "broadcast", "v3": "broadcast", "fa": "پخش کردن"},
+            {"v1": "spread", "v2": "spread", "v3": "spread", "fa": "گستردن، پخش شدن"},
+            {"v1": "shut", "v2": "shut", "v3": "shut", "fa": "بستن"},
+            {"v1": "upset", "v2": "upset", "v3": "upset", "fa": "ناراحت کردن، نگران کردن"}
+          ]
+        },
+        {
+          "title": "شکل اول و سوم یکسان",
+          "items": [
+            {"v1": "run", "v2": "ran", "v3": "run", "fa": "دویدن"},
+            {"v1": "overcome", "v2": "overcame", "v3": "overcome", "fa": "غلبه کردن، پیروز شدن"}
+          ]
+        },
+        {
+          "title": "شکل اول و دوم یکسان",
+          "items": [
+            {"v1": "beat", "v2": "beat", "v3": "beaten", "fa": "زدن، شکست دادن"}
+          ]
+        },
+        {
+          "title": "هر سه شکل متفاوت",
+          "items": [
+            {"v1": "ring", "v2": "rang", "v3": "rung", "fa": "زنگ زدن"},
+            {"v1": "steal", "v2": "stole", "v3": "stolen", "fa": "دزدیدن"},
+            {"v1": "throw", "v2": "threw", "v3": "thrown", "fa": "انداختن، پرتاب کردن"},
+            {"v1": "bear", "v2": "bore", "v3": "borne", "fa": "تحمل کردن"},
+            {"v1": "swear", "v2": "swore", "v3": "sworn", "fa": "سوگند خوردن"},
+            {"v1": "tear", "v2": "tore", "v3": "torn", "fa": "پاره کردن"},
+            {"v1": "chide", "v2": "chided / chid", "v3": "chided / chidden", "fa": "سرزنش کردن"},
+            {"v1": "shake", "v2": "shook", "v3": "shaken", "fa": "تکان دادن"},
+            {"v1": "fall", "v2": "fell", "v3": "fallen", "fa": "افتادن"},
+            {"v1": "lie", "v2": "lay", "v3": "lain", "fa": "دراز کشیدن"},
+            {"v1": "awake", "v2": "awoke", "v3": "awoken", "fa": "بیدار شدن، بیدار کردن"}
+          ]
+        },
+        {
+          "title": "شکل دوم و سوم یکسان",
+          "items": [
+            {"v1": "smell", "v2": "smelt", "v3": "smelt", "fa": "بوییدن"},
+            {"v1": "spell", "v2": "spelt", "v3": "spelt", "fa": "هجی کردن"},
+            {"v1": "buy", "v2": "bought", "v3": "bought", "fa": "خریدن"},
+            {"v1": "fight", "v2": "fought", "v3": "fought", "fa": "جنگیدن"},
+            {"v1": "catch", "v2": "caught", "v3": "caught", "fa": "گرفتن، صید کردن"},
+            {"v1": "win", "v2": "won", "v3": "won", "fa": "برنده شدن"},
+            {"v1": "shoot", "v2": "shot", "v3": "shot", "fa": "شلیک کردن"},
+            {"v1": "light", "v2": "lit", "v3": "lit", "fa": "روشن کردن"},
+            {"v1": "hold", "v2": "held", "v3": "held", "fa": "نگه داشتن"},
+            {"v1": "stick", "v2": "stuck", "v3": "stuck", "fa": "چسبیدن، چسباندن"},
+            {"v1": "hang", "v2": "hung", "v3": "hung", "fa": "آویزان کردن"},
+            {"v1": "dig", "v2": "dug", "v3": "dug", "fa": "کندن (زمین)"},
+            {"v1": "misunderstand", "v2": "misunderstood", "v3": "misunderstood", "fa": "اشتباه فهمیدن"},
+            {"v1": "dream", "v2": "dreamt", "v3": "dreamt", "fa": "خواب دیدن"},
+            {"v1": "bend", "v2": "bent", "v3": "bent", "fa": "خم کردن"},
+            {"v1": "lay", "v2": "laid", "v3": "laid", "fa": "قرار دادن"},
+            {"v1": "bleed", "v2": "bled", "v3": "bled", "fa": "خونریزی کردن"},
+            {"v1": "lead", "v2": "led", "v3": "led", "fa": "راهنمایی کردن"},
+            {"v1": "lean", "v2": "leant", "v3": "leant", "fa": "تکیه دادن"}
+          ]
+        }
+      ]
+    }
+  ]
+}

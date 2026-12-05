@@ -1,0 +1,169 @@
+{
+  "subjects": [
+    {
+      "id": "english",
+      "title": "زبان انگلیسی: افعال بی‌قاعده",
+      "groups": [
+        {
+          "title": "هر سه شکل یکسان",
+          "items": [
+            {"v1": "cut", "v2": "cut", "v3": "cut", "fa": "بریدن، قطع کردن"},
+            {"v1": "hurt", "v2": "hurt", "v3": "hurt", "fa": "صدمه رساندن"},
+            {"v1": "let", "v2": "let", "v3": "let", "fa": "اجازه دادن"},
+            {"v1": "put", "v2": "put", "v3": "put", "fa": "گذاشتن، قرار دادن"},
+            {"v1": "read", "v2": "read", "v3": "read", "fa": "خواندن"},
+            {"v1": "set", "v2": "set", "v3": "set", "fa": "غروب کردن، قرار دادن، تنظیم کردن"}
+          ]
+        },
+        {
+          "title": "شکل اول و سوم یکسان",
+          "items": [
+            {"v1": "become", "v2": "became", "v3": "become", "fa": "شدن"},
+            {"v1": "come", "v2": "came", "v3": "come", "fa": "آمدن"}
+          ]
+        },
+        {
+          "title": "هر سه شکل متفاوت",
+          "items": [
+            {"v1": "be", "v2": "was/were", "v3": "been", "fa": "بودن"},
+            {"v1": "begin", "v2": "began", "v3": "begun", "fa": "شروع کردن"},
+            {"v1": "break", "v2": "broke", "v3": "broken", "fa": "شکستن"},
+            {"v1": "do", "v2": "did", "v3": "done", "fa": "انجام دادن"},
+            {"v1": "draw", "v2": "drew", "v3": "drawn", "fa": "کشیدن"},
+            {"v1": "drink", "v2": "drank", "v3": "drunk", "fa": "نوشیدن"},
+            {"v1": "drive", "v2": "drove", "v3": "driven", "fa": "رانندگی کردن"},
+            {"v1": "eat", "v2": "ate", "v3": "eaten", "fa": "خوردن"},
+            {"v1": "fly", "v2": "flew", "v3": "flown", "fa": "پرواز کردن"},
+            {"v1": "forget", "v2": "forgot", "v3": "forgotten", "fa": "فراموش کردن"},
+            {"v1": "give", "v2": "gave", "v3": "given", "fa": "دادن"},
+            {"v1": "go", "v2": "went", "v3": "gone", "fa": "رفتن"},
+            {"v1": "grow", "v2": "grew", "v3": "grown", "fa": "رشد کردن"},
+            {"v1": "know", "v2": "knew", "v3": "known", "fa": "دانستن"},
+            {"v1": "ride", "v2": "rode", "v3": "ridden", "fa": "راندن"},
+            {"v1": "rise", "v2": "rose", "v3": "risen", "fa": "طلوع کردن"},
+            {"v1": "see", "v2": "saw", "v3": "seen", "fa": "دیدن"},
+            {"v1": "show", "v2": "showed", "v3": "shown", "fa": "نشان دادن"},
+            {"v1": "sing", "v2": "sang", "v3": "sung", "fa": "آواز خواندن"},
+            {"v1": "speak", "v2": "spoke", "v3": "spoken", "fa": "صحبت کردن"},
+            {"v1": "swim", "v2": "swam", "v3": "swum", "fa": "شنا کردن"},
+            {"v1": "take", "v2": "took", "v3": "taken", "fa": "گرفتن"},
+            {"v1": "wake", "v2": "woke", "v3": "woken", "fa": "بیدار شدن"},
+            {"v1": "wear", "v2": "wore", "v3": "worn", "fa": "پوشیدن"},
+            {"v1": "write", "v2": "wrote", "v3": "written", "fa": "نوشتن"},
+            {"v1": "blow", "v2": "blew", "v3": "blown", "fa": "وزیدن"},
+            {"v1": "choose", "v2": "chose", "v3": "chosen", "fa": "انتخاب کردن"},
+            {"v1": "hide", "v2": "hid", "v3": "hidden", "fa": "پنهان کردن"}
+          ]
+        },
+        {
+          "title": "شکل دوم و سوم یکسان",
+          "items": [
+            {"v1": "bring", "v2": "brought", "v3": "brought", "fa": "آوردن"},
+            {"v1": "build", "v2": "built", "v3": "built", "fa": "ساختن"},
+            {"v1": "burn", "v2": "burnt", "v3": "burnt", "fa": "سوختن"},
+            {"v1": "feed", "v2": "fed", "v3": "fed", "fa": "غذا دادن"},
+            {"v1": "feel", "v2": "felt", "v3": "felt", "fa": "احساس کردن"},
+            {"v1": "find", "v2": "found", "v3": "found", "fa": "پیدا کردن"},
+            {"v1": "get", "v2": "got", "v3": "got", "fa": "گرفتن"},
+            {"v1": "have", "v2": "had", "v3": "had", "fa": "داشتن"},
+            {"v1": "hear", "v2": "heard", "v3": "heard", "fa": "شنیدن"},
+            {"v1": "keep", "v2": "kept", "v3": "kept", "fa": "نگه داشتن"},
+            {"v1": "learn", "v2": "learnt", "v3": "learnt", "fa": "یاد گرفتن"},
+            {"v1": "leave", "v2": "left", "v3": "left", "fa": "ترک کردن"},
+            {"v1": "lend", "v2": "lent", "v3": "lent", "fa": "قرض دادن"},
+            {"v1": "lose", "v2": "lost", "v3": "lost", "fa": "گم کردن"},
+            {"v1": "make", "v2": "made", "v3": "made", "fa": "ساختن"},
+            {"v1": "mean", "v2": "meant", "v3": "meant", "fa": "معنی دادن"},
+            {"v1": "meet", "v2": "met", "v3": "met", "fa": "ملاقات کردن"},
+            {"v1": "pay", "v2": "paid", "v3": "paid", "fa": "پرداختن"},
+            {"v1": "say", "v2": "said", "v3": "said", "fa": "گفتن"},
+            {"v1": "sell", "v2": "sold", "v3": "sold", "fa": "فروختن"},
+            {"v1": "send", "v2": "sent", "v3": "sent", "fa": "فرستادن"},
+            {"v1": "shine", "v2": "shone", "v3": "shone", "fa": "درخشیدن"},
+            {"v1": "sit", "v2": "sat", "v3": "sat", "fa": "نشستن"},
+            {"v1": "sleep", "v2": "slept", "v3": "slept", "fa": "خوابیدن"},
+            {"v1": "spend", "v2": "spent", "v3": "spent", "fa": "گذراندن"},
+            {"v1": "stand", "v2": "stood", "v3": "stood", "fa": "ایستادن"},
+            {"v1": "teach", "v2": "taught", "v3": "taught", "fa": "درس دادن"},
+            {"v1": "tell", "v2": "told", "v3": "told", "fa": "گفتن"},
+            {"v1": "think", "v2": "thought", "v3": "thought", "fa": "فکر کردن"},
+            {"v1": "understand", "v2": "understood", "v3": "understood", "fa": "فهمیدن"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "title": "ریاضی: اتحادهای مثلثاتی",
+      "groups": [
+        {
+          "title": "اتحادهای پایه",
+          "items": [
+            {"formula": "sin²α + cos²α = 1"},
+            {"formula": "tan α · cot α = 1"},
+            {"formula": "1 + tan²α = 1 / cos²α"},
+            {"formula": "1 + cot²α = 1 / sin²α"},
+            {"formula": "tan α + cot α = 2 / sin 2α"},
+            {"formula": "sin⁴α + cos⁴α = 1 − (1/2) sin²2α"},
+            {"formula": "sin⁶α + cos⁶α = 1 − (3/4) sin²2α"}
+          ]
+        },
+        {
+          "title": "زاویه‌های قرینه و مکمل",
+          "items": [
+            {"formula": "sin(−α) = −sin α"},
+            {"formula": "cos(−α) = cos α"},
+            {"formula": "tan(−α) = −tan α"},
+            {"formula": "cot(−α) = −cot α"},
+            {"formula": "sin(π − α) = sin α"},
+            {"formula": "cos(π − α) = −cos α"},
+            {"formula": "tan(π − α) = −tan α"},
+            {"formula": "cot(π − α) = −cot α"}
+          ]
+        },
+        {
+          "title": "زاویه‌های مرتبط با π/2",
+          "items": [
+            {"formula": "sin(π/2 − α) = cos α"},
+            {"formula": "sin(π/2 + α) = cos α"},
+            {"formula": "cos(π/2 − α) = sin α"},
+            {"formula": "cos(π/2 + α) = −sin α"}
+          ]
+        },
+        {
+          "title": "مجموع و تفاضل دو زاویه",
+          "items": [
+            {"formula": "sin(α + β) = sin α · cos β + sin β · cos α"},
+            {"formula": "sin(α − β) = sin α · cos β − sin β · cos α"},
+            {"formula": "cos(α + β) = cos α · cos β − sin α · sin β"},
+            {"formula": "cos(α − β) = cos α · cos β + sin α · sin β"},
+            {"formula": "tan(α + β) = (tan α + tan β) / (1 − tan α · tan β)"},
+            {"formula": "tan(α − β) = (tan α − tan β) / (1 + tan α · tan β)"},
+            {"formula": "cot(α + β) = (cot α · cot β − 1) / (cot β + cot α)"},
+            {"formula": "cot(α − β) = (cot α · cot β + 1) / (cot β − cot α)"}
+          ]
+        },
+        {
+          "title": "زاویه دوبرابر",
+          "items": [
+            {"formula": "sin 2α = 2 sin α · cos α"},
+            {"formula": "sin α · cos α = (1/2) sin 2α"},
+            {"formula": "cos 2α = cos²α − sin²α"},
+            {"formula": "cos 2α = 1 − 2 sin²α"},
+            {"formula": "cos 2α = 2 cos²α − 1"},
+            {"formula": "sin 2α = 2 tan α / (1 + tan²α)"},
+            {"formula": "cos 2α = (1 − tan²α) / (1 + tan²α)"},
+            {"formula": "tan 2α = 2 tan α / (1 − tan²α)"}
+          ]
+        },
+        {
+          "title": "کاهش توان",
+          "items": [
+            {"formula": "sin²α = (1 − cos 2α) / 2"},
+            {"formula": "cos²α = (1 + cos 2α) / 2"}
+          ]
+        }
+      ]
+    }
+  ]
+}
